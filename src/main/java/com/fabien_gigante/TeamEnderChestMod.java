@@ -47,7 +47,7 @@ public class TeamEnderChestMod implements ModInitializer {
 		CommandSourceStack source = context.getSource();
 		PlayerTeam team = TeamArgument.getTeam(context, "team");
 		PlayerTeam.Packed packed = team.pack();
-		var ops = source.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+		var ops = source.holderGetters().createSerializationContext(NbtOps.INSTANCE);
 		Tag nbt = PlayerTeam.Packed.CODEC.encode(packed, ops, new CompoundTag()).result().orElseThrow();
 		source.sendSuccess( () -> Component.translatable( "commands.data.team.query", team.getFormattedDisplayName(), NbtUtils.toPrettyComponent(nbt)), false);
 		return 1;
